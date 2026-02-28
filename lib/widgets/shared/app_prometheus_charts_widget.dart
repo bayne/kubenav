@@ -75,7 +75,9 @@ class _AppPrometheusChartsWidgetState extends State<AppPrometheusChartsWidget> {
           final manifest = await compute(widget.toJson!, widget.item);
 
           if (manifest.containsKey('metadata') &&
+              manifest['metadata'] != null &&
               manifest['metadata'].containsKey('annotations') &&
+              manifest['metadata']['annotations'] != null &&
               manifest['metadata']['annotations'].containsKey(
                 'kubenav.io/prometheus',
               ) &&

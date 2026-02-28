@@ -110,7 +110,7 @@ class Chart {
       metadata: data.containsKey('metadata')
           ? Metadata.fromJson(data['metadata'])
           : null,
-      templates: data.containsKey('templates')
+      templates: data.containsKey('templates') && data['templates'] != null
           ? List<File>.from(
               data['templates'].map((template) => File.fromJson(template)),
             )
